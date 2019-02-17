@@ -1,0 +1,19 @@
+Deployment is done via the `gh-pages` branch. If you want to create a new release:
+
+``` bash
+$ git checkout gh-pages
+$ git pull
+$ git tag $VERSION
+$ git push tags
+```
+
+The release message should contain all commits from master. The process goes like this:
+
+``` bash
+# get previous release
+$ git log --format=%B -1 v0.1
+# get current release
+$ git log --format=%B -1 v0.2
+# show all commits in-between
+$ git log --oneline e7945e9...a8646ae
+```
