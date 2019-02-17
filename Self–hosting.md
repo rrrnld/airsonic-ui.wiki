@@ -15,7 +15,7 @@ The following lines are meant to be run on your server in a bash shell; lines st
 $ mkdir /var/www/airsonic-ui && cd /var/www/airsonic-ui
 # download the latest release and extract it
 $ wget https://github.com/heyarne/airsonic-ui/archive/v0.2.tar.gz
-$ tar xvf v0.1.tar.gz --strip-components=1
+$ tar xvf *.tar.gz --strip-components=1
 $ ls
 app/  fonts/  img/  index.html
 $ rm v0.1.tar.gz
