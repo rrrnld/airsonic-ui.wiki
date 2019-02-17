@@ -1,4 +1,4 @@
-Deployment is done via the `gh-pages` branch. If you want to create a new release:
+Deployment is done via the `gh-pages` branch. The branch can be automatically updated from your current working tree by running `npm run deploy. If you want to create a new release:
 
 ``` bash
 $ git checkout gh-pages
