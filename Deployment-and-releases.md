@@ -14,7 +14,7 @@ The release message should contain all commits from master. The process goes lik
 $ git log --format=%B -1 v0.1 | grep -oE '[a-f0-9]{7}'
 e7945e9
 # get current release and do the same
-git log --format=%B -1 v0.2 | grep -oE '[a-f0-9]{7}'
+$ git log --format=%B -1 v0.2 | grep -oE '[a-f0-9]{7}'
 a8646ae
 # show all commits in-between
 $ git log --oneline e7945e9...a8646ae
