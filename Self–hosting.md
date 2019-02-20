@@ -17,10 +17,15 @@ $ mkdir /var/www/airsonic-ui && cd /var/www/airsonic-ui
 $ wget https://github.com/heyarne/airsonic-ui/archive/v0.2.tar.gz
 $ tar xvf *.tar.gz --strip-components=1
 $ ls
-app/  fonts/  img/  index.html
+android-chrome-192x192.png  favicon-32x32.png   mstile-150x150.png
+android-chrome-512x512.png  favicon.ico         mstile-310x150.png
+app/                        fonts/              mstile-310x310.png
+apple-touch-icon.png        img/                mstile-70x70.png
+browserconfig.xml           index.html          safari-pinned-tab.svg
+favicon-16x16.png           mstile-144x144.png  site.webmanifest
 $ rm v0.1.tar.gz
 # Set up access rights
-$ chown -R www-data:www-data .
+$ chown -R :www-data .
 ```
 
 Now that we have our files in place, configure your proxy (nginx in this case) to serve the directory `/var/www/airsonic-ui`. In your proxy config, you will have a location block like `location /airsonic` or something similar, depending on the exact location you serve airsonic from. You can configure the proxy to serve the new UI at `/bling-bling` by inserting this block **before** the other block:
