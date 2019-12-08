@@ -12,10 +12,11 @@ The following lines are meant to be run on your server in a bash shell; lines st
 
 ``` bash
 # first, create a folder that the static files will get served from
-$ mkdir /var/www/airsonic-ui && cd /var/www/airsonic-ui
 # download the latest release and extract it
-$ wget https://github.com/heyarne/airsonic-ui/archive/v0.2.tar.gz
-$ tar xvf *.tar.gz --strip-components=1
+$ wget https://github.com/heyarne/airsonic-ui/archive/gh-pages.zip
+$ unzip gh-pages
+# move the assets to the right place
+$ mv airsonic-ui-gh-pages /var/www/airsonic-ui
 $ ls
 android-chrome-192x192.png  favicon-32x32.png   mstile-150x150.png
 android-chrome-512x512.png  favicon.ico         mstile-310x150.png
@@ -23,7 +24,6 @@ app/                        fonts/              mstile-310x310.png
 apple-touch-icon.png        img/                mstile-70x70.png
 browserconfig.xml           index.html          safari-pinned-tab.svg
 favicon-16x16.png           mstile-144x144.png  site.webmanifest
-$ rm v0.1.tar.gz
 # Set up access rights
 $ chown -R :www-data .
 ```
