@@ -35,6 +35,40 @@ location /bling-bling {
 }
 ```
 
+My complete config now looks like this:
+
+``` nginx
+server {
+    # Enable HTTPS
+    listen       443 default ssl;
+    server_name  your.server.url;
+    ssl_certificate      /path/to/fullchain.pem;
+    ssl_certificate_key  /path/to/privkey.pem;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css text/xml application/javascript application/json application/xml;
+
+    # fancy new ui
+    location /bling-bling {
+        alias /var/www/airsonic-ui;
+    }
+
+    # Proxy to the Airsonic server
+    location / {
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host  $http_host;
+        proxy_set_header Host              $http_host;
+        proxy_max_temp_file_size           0;
+        proxy_pass                         http://127.0.0.1:8080;
+        proxy_redirect                     http:// https://;
+    }
+}
+```
+
 Now test the config and reload nginx to use it:
 
 ``` bash
